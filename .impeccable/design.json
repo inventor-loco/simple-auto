@@ -1,0 +1,533 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-10T12:58:23Z",
+  "title": "Design System: simpleauto",
+  "extensions": {
+    "colorMeta": {
+      "ink": {
+        "role": "neutral",
+        "displayName": "Engraved Ink",
+        "canonical": "#1A2420",
+        "tonalRamp": [
+          "#050D0A",
+          "#1D2824",
+          "#3A4540",
+          "#596460",
+          "#798680",
+          "#9CA8A3",
+          "#C0CDC7",
+          "#E5F2EC"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Engraving",
+        "canonical": "#3A4741",
+        "tonalRamp": [
+          "#040E09",
+          "#1C2823",
+          "#394640",
+          "#57655F",
+          "#78867F",
+          "#9AA9A2",
+          "#BECEC6",
+          "#E3F3EB"
+        ]
+      },
+      "mill": {
+        "role": "neutral",
+        "displayName": "Mill Aluminum",
+        "canonical": "#C5C7C0",
+        "tonalRamp": [
+          "#0B0C07",
+          "#242620",
+          "#41433D",
+          "#60625C",
+          "#81837D",
+          "#A4A69F",
+          "#C8CAC3",
+          "#EDEFE8"
+        ]
+      },
+      "plate": {
+        "role": "neutral",
+        "displayName": "Raised Plate",
+        "canonical": "#E4E6DF",
+        "tonalRamp": [
+          "#0B0C07",
+          "#242621",
+          "#41433D",
+          "#60625C",
+          "#81837D",
+          "#A4A69F",
+          "#C8CAC3",
+          "#EDEFE8"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber Action",
+        "canonical": "#E0A12A",
+        "tonalRamp": [
+          "#120900",
+          "#332100",
+          "#593C00",
+          "#815800",
+          "#AB7700",
+          "#D69819",
+          "#FDBC4D",
+          "#FFECCF"
+        ]
+      },
+      "amber-hot": {
+        "role": "secondary",
+        "displayName": "Amber Hot",
+        "canonical": "#EAB23D",
+        "tonalRamp": [
+          "#120A00",
+          "#322200",
+          "#573D00",
+          "#7E5A00",
+          "#A77900",
+          "#D19A19",
+          "#F8BF4D",
+          "#FFECCB"
+        ]
+      },
+      "meter": {
+        "role": "neutral",
+        "displayName": "Meter Window",
+        "canonical": "#121816",
+        "tonalRamp": [
+          "#070D0B",
+          "#202724",
+          "#3D4442",
+          "#5C6361",
+          "#7D8482",
+          "#9FA7A4",
+          "#C3CBC8",
+          "#E8F1EE"
+        ]
+      },
+      "meter-ink": {
+        "role": "neutral",
+        "displayName": "Meter Ink",
+        "canonical": "#D5E6DA",
+        "tonalRamp": [
+          "#040E07",
+          "#1C2920",
+          "#38463D",
+          "#57665B",
+          "#77877C",
+          "#9AAA9E",
+          "#BECEC2",
+          "#E2F4E8"
+        ]
+      },
+      "meter-live": {
+        "role": "tertiary",
+        "displayName": "Live Meter Ink",
+        "canonical": "#8FD9AE",
+        "tonalRamp": [
+          "#000F06",
+          "#002E19",
+          "#00502F",
+          "#26714C",
+          "#4B946C",
+          "#6EB78E",
+          "#93DDB1",
+          "#C3FFDB"
+        ]
+      },
+      "oxide": {
+        "role": "primary",
+        "displayName": "Oxide Green",
+        "canonical": "#1B5C40",
+        "tonalRamp": [
+          "#000F07",
+          "#002D1B",
+          "#074F34",
+          "#316F52",
+          "#539173",
+          "#76B595",
+          "#9ADAB8",
+          "#C2FFDE"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Groove",
+        "canonical": "#8A9188",
+        "tonalRamp": [
+          "#080D07",
+          "#212720",
+          "#3E443C",
+          "#5D635B",
+          "#7E857C",
+          "#A0A79E",
+          "#C4CCC2",
+          "#E9F1E7"
+        ]
+      },
+      "danger": {
+        "role": "semantic",
+        "displayName": "Fault Red",
+        "canonical": "#8C2F1B",
+        "tonalRamp": [
+          "#1D0200",
+          "#490A00",
+          "#781B06",
+          "#9D3F2B",
+          "#C4614C",
+          "#EB846D",
+          "#FFB4A2",
+          "#FFE9E4"
+        ]
+      },
+      "input-bg": {
+        "role": "neutral",
+        "displayName": "Field Fill",
+        "canonical": "#F4F5F0",
+        "tonalRamp": [
+          "#0B0C08",
+          "#252522",
+          "#42433F",
+          "#61625D",
+          "#82837E",
+          "#A4A5A1",
+          "#C9CAC5",
+          "#EEEFEA"
+        ]
+      },
+      "groove": {
+        "role": "neutral",
+        "displayName": "Hardware Groove",
+        "canonical": "#5C675F",
+        "tonalRamp": [
+          "#060D08",
+          "#1E2821",
+          "#3B453E",
+          "#5A645D",
+          "#7A867D",
+          "#9CA8A0",
+          "#C1CDC4",
+          "#E6F2E9"
+        ]
+      },
+      "field-stroke": {
+        "role": "neutral",
+        "displayName": "Field Stroke",
+        "canonical": "#6E756C",
+        "tonalRamp": [
+          "#080D07",
+          "#21271F",
+          "#3E443C",
+          "#5D645B",
+          "#7E857C",
+          "#A0A79E",
+          "#C4CCC2",
+          "#E9F1E7"
+        ]
+      },
+      "nav-rule": {
+        "role": "neutral",
+        "displayName": "Nav Seam",
+        "canonical": "#9AA097",
+        "tonalRamp": [
+          "#090D07",
+          "#222720",
+          "#3F443C",
+          "#5E635B",
+          "#7F847C",
+          "#A1A79E",
+          "#C5CBC2",
+          "#EAF1E7"
+        ]
+      },
+      "track": {
+        "role": "neutral",
+        "displayName": "Slider Track",
+        "canonical": "#3C4642",
+        "tonalRamp": [
+          "#060D0A",
+          "#1E2724",
+          "#3B4541",
+          "#5A6460",
+          "#7A8581",
+          "#9CA8A3",
+          "#C1CCC8",
+          "#E6F2ED"
+        ]
+      },
+      "map": {
+        "role": "neutral",
+        "displayName": "Map Well",
+        "canonical": "#0E1412",
+        "tonalRamp": [
+          "#070D0B",
+          "#202724",
+          "#3D4441",
+          "#5C6361",
+          "#7D8482",
+          "#9FA7A4",
+          "#C3CBC8",
+          "#E8F1EE"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "The plate sentence, Literata 700."
+      },
+      "page": {
+        "displayName": "Page title",
+        "purpose": "Interior page titles, same engraving at a slightly larger clamp."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section titles in Literata 700."
+      },
+      "title": {
+        "displayName": "Stamp title",
+        "purpose": "Uppercase Barlow titles for the offer and the sectors."
+      },
+      "stage": {
+        "displayName": "Stage",
+        "purpose": "The commercial steps: piloto, despliegue, plan."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The sentence under an interior title."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Engraved sentences at Literata 600, near 66ch."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Uppercase Barlow stamps for keys, the meter flag, and the language control."
+      },
+      "nav": {
+        "displayName": "Nav",
+        "purpose": "Uppercase Barlow navigation links at weight 500."
+      },
+      "action": {
+        "displayName": "Plate action",
+        "purpose": "The full-width amber bar."
+      },
+      "button": {
+        "displayName": "Form submit",
+        "purpose": "The form stamp at a fixed 1.35rem."
+      },
+      "meter": {
+        "displayName": "Meter figure",
+        "purpose": "Fragment Mono readings inside the meter only."
+      },
+      "placeholder": {
+        "displayName": "Placeholder",
+        "purpose": "The dashed unfinished plate."
+      }
+    },
+    "shadows": [
+      {
+        "name": "plate-lift",
+        "value": "0 16px 36px rgba(26, 36, 32, 0.18)",
+        "purpose": "The nameplate lifting off the mill."
+      },
+      {
+        "name": "card-lift",
+        "value": "0 14px 30px rgba(26, 36, 32, 0.16)",
+        "purpose": "The form plate, slightly quieter than the nameplate."
+      },
+      {
+        "name": "meter-recess",
+        "value": "inset 0 0 0 1px rgba(213, 230, 218, 0.18), inset 0 10px 24px rgba(0, 0, 0, 0.35)",
+        "purpose": "The instrument window recessed into the plate."
+      },
+      {
+        "name": "screw-dome",
+        "value": "0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(0, 0, 0, 0.45)",
+        "purpose": "The 16px fastener."
+      },
+      {
+        "name": "thumb",
+        "value": "0 1px 2px rgba(0, 0, 0, 0.4)",
+        "purpose": "The amber slider knob."
+      }
+    ],
+    "motion": [
+      {
+        "name": "press",
+        "value": "translateY(1px)",
+        "purpose": "Amber bars and the form submit shift down on press."
+      },
+      {
+        "name": "scroll",
+        "value": "smooth",
+        "purpose": "Document scrolling. Reduced motion sets this to auto and drops the press shift."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "plate",
+        "value": "880px"
+      },
+      {
+        "name": "nav",
+        "value": "768px"
+      },
+      {
+        "name": "stack",
+        "value": "600px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Plate action",
+      "kind": "button",
+      "refersTo": "button-plate",
+      "description": "The amber bar on the rating plate. Spanish names the action.",
+      "html": "<a class=\"ds-plate-action\" href=\"#diagnostico\">Solicitar un diagnóstico piloto <svg width=\"22\" height=\"22\" viewBox=\"0 0 22 22\" aria-hidden=\"true\"><path d=\"M4 11h12M12 6l5 5-5 5\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\"/></svg></a>",
+      "css": ".ds-plate-action { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.95rem 1.6rem 0.85rem; background: var(--amber, #E0A12A); color: var(--ink, #1A2420); text-decoration: none; font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: clamp(1.35rem, 2.4vw, 1.85rem); letter-spacing: 0.06em; text-transform: uppercase; line-height: 1; border-radius: 0; }\n.ds-plate-action:hover { background: var(--amber-hot, #EAB23D); color: var(--ink, #1A2420); }\n.ds-plate-action:focus-visible { outline: 2px solid var(--ink, #1A2420); outline-offset: -4px; }\n.ds-plate-action:active { transform: translateY(1px); }\n.ds-plate-action svg { flex: none; }\n@media (prefers-reduced-motion: reduce) { .ds-plate-action:active { transform: none; } }"
+    },
+    {
+      "name": "Form submit",
+      "kind": "button",
+      "refersTo": "button-form",
+      "description": "The diagnosis form stamp. Full width of the plate, same amber, fixed size.",
+      "html": "<button class=\"ds-cta\" type=\"button\">Pedir el diagnóstico</button>",
+      "css": ".ds-cta { width: 100%; padding: 0.85rem 1rem 0.75rem; background: var(--amber, #E0A12A); color: var(--ink, #1A2420); border: none; border-radius: 0; font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-weight: 600; font-size: 1.35rem; letter-spacing: 0.06em; text-transform: uppercase; cursor: pointer; }\n.ds-cta:hover { background: var(--amber-hot, #EAB23D); }\n.ds-cta:focus-visible { outline: 2px solid var(--ink, #1A2420); outline-offset: 3px; }\n.ds-cta:active { transform: translateY(1px); }\n.ds-cta:disabled { opacity: 0.55; cursor: default; transform: none; }\n@media (prefers-reduced-motion: reduce) { .ds-cta:active { transform: none; } }"
+    },
+    {
+      "name": "Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Square Literata field with a Barlow stamp. Invalid stroke turns fault red.",
+      "html": "<label class=\"ds-field\"><span class=\"ds-field-name\">Correo</span><input class=\"ds-input\" type=\"email\" value=\"operador@comunidad.es\" /><span class=\"ds-field-name\">Activo</span><input class=\"ds-input is-invalid\" type=\"text\" value=\"\" aria-invalid=\"true\" /><p class=\"ds-error\">Elige el tipo de activo.</p></label>",
+      "css": ".ds-field { display: flex; flex-direction: column; gap: 0.28rem; text-align: left; max-width: 28rem; }\n.ds-field-name { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.07em; text-transform: uppercase; font-size: 1.05rem; font-weight: 600; color: var(--ink, #1A2420); }\n.ds-input { width: 100%; padding: 0.7rem 0.75rem; background: var(--input-bg, #F4F5F0); border: 1px solid #6E756C; border-radius: 0; color: var(--ink, #1A2420); font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-size: 1.08rem; font-weight: 600; caret-color: var(--ink, #1A2420); }\n.ds-input:focus-visible { outline: 2px solid var(--ink, #1A2420); outline-offset: 2px; }\n.ds-input.is-invalid { border-color: var(--danger, #8C2F1B); }\n.ds-error { color: var(--danger, #8C2F1B); font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-size: 1.02rem; font-weight: 600; margin: 0.35rem 0 0; }"
+    },
+    {
+      "name": "Navigation",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Mill bar, Literata wordmark, Barlow stamps, amber diagnosis, ES active.",
+      "html": "<nav class=\"ds-nav\"><a class=\"ds-logo\" href=\"#\"><span class=\"ds-logo-simple\">simple</span><span class=\"ds-logo-auto\">auto</span></a><div class=\"ds-links\"><a href=\"#\">Inicio</a><a class=\"is-active\" href=\"#\">La solución</a><a class=\"ds-nav-cta\" href=\"#\">Diagnóstico</a></div><div class=\"ds-lang\" role=\"group\" aria-label=\"Language\"><button type=\"button\">EN</button><button type=\"button\" class=\"is-active\" aria-pressed=\"true\">ES</button></div></nav>",
+      "css": ".ds-nav { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: 0.85rem 1.4rem; background: #C5C7C0; border-bottom: 1px solid #9AA097; }\n.ds-logo { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-weight: 700; font-size: 1.35rem; letter-spacing: -0.03em; text-decoration: none; }\n.ds-logo-simple { color: var(--ink, #1A2420); }\n.ds-logo-auto { color: var(--oxide, #1B5C40); }\n.ds-links { display: flex; gap: 1.35rem; align-items: center; }\n.ds-links a { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-size: 1.2rem; font-weight: 500; letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink, #1A2420); text-decoration: none; }\n.ds-links a:hover { color: var(--oxide, #1B5C40); }\n.ds-links a.is-active { font-weight: 600; }\n.ds-links a:focus-visible, .ds-logo:focus-visible, .ds-lang button:focus-visible { outline: 2px solid var(--ink, #1A2420); outline-offset: 3px; }\n.ds-nav-cta { background: var(--amber, #E0A12A); color: var(--ink, #1A2420); padding: 0.28rem 0.7rem 0.18rem; }\n.ds-nav-cta:hover { background: var(--amber-hot, #EAB23D); color: var(--ink, #1A2420); }\n.ds-lang { display: flex; border: 1px solid var(--ink, #1A2420); }\n.ds-lang button { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-size: 1.05rem; letter-spacing: 0.08em; padding: 0.28rem 0.55rem 0.16rem; border: none; cursor: pointer; color: var(--ink, #1A2420); background: transparent; }\n.ds-lang button.is-active { background: var(--ink, #1A2420); color: var(--plate, #E4E6DF); font-weight: 600; }"
+    },
+    {
+      "name": "Raised plate",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Form plate on the mill, with the top pair of screws.",
+      "html": "<article class=\"ds-card\"><span class=\"ds-screw ds-screw-tl\" aria-hidden=\"true\"></span><span class=\"ds-screw ds-screw-tr\" aria-hidden=\"true\"></span><h2>Pide un diagnóstico piloto</h2><p>Correo y tipo de activo. Respondemos en un día laborable.</p></article>",
+      "css": ".ds-card { position: relative; background: var(--plate, #E4E6DF); color: var(--ink, #1A2420); padding: 1.8rem 1.5rem 1.5rem; max-width: 640px; border-radius: 0; box-shadow: 0 14px 30px rgba(26, 36, 32, 0.16); }\n.ds-card h2 { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-size: clamp(1.8rem, 3vw, 2.4rem); font-weight: 700; letter-spacing: -0.03em; line-height: 1.1; margin: 0.2rem 0 0.6rem; }\n.ds-card p { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-weight: 600; font-size: 1.125rem; line-height: 1.6; color: var(--ink-soft, #3A4741); margin: 0; }\n.ds-screw { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle at 35% 30%, #f7f7f2 0%, #b7b9b0 32%, #6d726c 72%, #3e433f 100%); box-shadow: 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(0, 0, 0, 0.45); }\n.ds-screw::after { content: \"\"; position: absolute; left: 3px; right: 3px; top: 7px; height: 2px; background: #2a2e2b; transform: rotate(-28deg); }\n.ds-screw-tl { top: 12px; left: 12px; }\n.ds-screw-tr { top: 12px; right: 12px; }"
+    },
+    {
+      "name": "Meter",
+      "kind": "custom",
+      "refersTo": "meter",
+      "description": "Recessed instrument. Live ink on the keys, Fragment Mono on the figures, amber flag for the synthetic demo.",
+      "html": "<div class=\"ds-meter\"><svg viewBox=\"0 0 320 220\" aria-hidden=\"true\"><polygon points=\"18,48 250,48 300,200 8,200\" fill=\"#24302B\"/><polygon points=\"36,70 232,70 268,186 28,186\" fill=\"#1B5C40\"/><rect x=\"28\" y=\"118\" width=\"240\" height=\"3\" fill=\"#8FD9AE\"/><polygon points=\"18,48 250,48 232,70 36,70\" fill=\"#3A4640\"/></svg><div class=\"ds-read\"><p class=\"ds-flag\">Demostración sintética</p><div><div class=\"ds-k\">Nivel</div><div class=\"ds-v\">1,22 m</div></div><div><div class=\"ds-k\">Caudal del modelo</div><div class=\"ds-v\">0,06 m³/s</div></div><p class=\"ds-note\">Estas cifras las mueve el control de abajo. Pertenecen a la demostración.</p><label class=\"ds-slider\">Mover el nivel<input type=\"range\" min=\"0\" max=\"100\" value=\"58\" /></label></div></div>",
+      "css": ".ds-meter { display: grid; grid-template-columns: 1.45fr 0.8fr; background: var(--meter, #121816); color: var(--meter-ink, #D5E6DA); min-height: 220px; border-radius: 0; box-shadow: inset 0 0 0 1px rgba(213, 230, 218, 0.18), inset 0 10px 24px rgba(0, 0, 0, 0.35); }\n.ds-meter svg { width: 100%; height: 100%; display: block; }\n.ds-read { padding: 1rem 1.05rem 1rem 0.2rem; display: flex; flex-direction: column; gap: 0.55rem; justify-content: center; }\n.ds-flag { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: var(--amber, #E0A12A); font-size: 1.05rem; line-height: 1.2; margin: 0; }\n.ds-k { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.08em; text-transform: uppercase; color: var(--meter-live, #8FD9AE); font-size: 1rem; }\n.ds-v { font-family: var(--mono, \"Fragment Mono\", ui-monospace, monospace); font-variant-numeric: tabular-nums; font-size: 1.65rem; font-weight: 400; line-height: 1.1; color: var(--meter-ink, #D5E6DA); }\n.ds-note { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-size: 0.98rem; font-weight: 600; line-height: 1.35; color: var(--meter-ink, #D5E6DA); margin: 0; max-width: 28ch; }\n.ds-slider { display: flex; flex-direction: column; gap: 0.4rem; margin-top: 0.3rem; font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.05rem; color: var(--amber, #E0A12A); }\n.ds-slider input { appearance: none; width: 100%; height: 2px; background: #3C4642; accent-color: var(--amber, #E0A12A); }\n.ds-slider input:focus-visible { outline: 2px solid var(--amber, #E0A12A); outline-offset: 6px; }\n.ds-slider input::-webkit-slider-thumb { -webkit-appearance: none; width: 22px; height: 22px; border-radius: 50%; background: var(--amber, #E0A12A); border: 2px solid var(--meter, #121816); box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4); }\n.ds-slider input::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--amber, #E0A12A); border: 2px solid var(--meter, #121816); }"
+    },
+    {
+      "name": "Unfinished plate",
+      "kind": "custom",
+      "refersTo": "pending",
+      "description": "Dashed placeholder where a real case, price, or photograph is not yet published.",
+      "html": "<p class=\"ds-pending\">[Caso piloto — por completar]</p>",
+      "css": ".ds-pending { display: block; margin: 0; padding: 0.7rem 0.8rem; border: 1px dashed #5C675F; font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); font-size: 1.2rem; font-weight: 500; letter-spacing: 0.04em; line-height: 1.3; color: var(--ink, #1A2420); max-width: 38rem; background: rgba(255, 255, 255, 0.18); border-radius: 0; }"
+    },
+    {
+      "name": "Footer",
+      "kind": "custom",
+      "refersTo": "footer",
+      "description": "Meter band. Plate-and-live wordmark, amber stamp, map well.",
+      "html": "<footer class=\"ds-footer\"><div class=\"ds-footer-grid\"><div><div class=\"ds-footer-brand\"><span class=\"ds-footer-simple\">simple</span><span class=\"ds-footer-auto\">auto</span></div><p class=\"ds-footer-stamp\">Canarias · España · Chile</p><p>Telemetría IoT, nodos solares aislados y gemelos digitales. Desde 2015, en Las Palmas de Gran Canaria.</p><p><a href=\"tel:+34677028042\">+34 677 028 042</a></p></div><div class=\"ds-map\">Las Palmas de Gran Canaria</div></div></footer>",
+      "css": ".ds-footer { background: var(--meter, #121816); color: var(--meter-ink, #D5E6DA); padding: 2.4rem 1.6rem 2rem; }\n.ds-footer-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.6rem; max-width: 1120px; }\n.ds-footer-brand { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-size: 1.35rem; font-weight: 700; letter-spacing: -0.03em; }\n.ds-footer-simple { color: var(--plate, #E4E6DF); }\n.ds-footer-auto { color: var(--meter-live, #8FD9AE); }\n.ds-footer-stamp { font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.12em; text-transform: uppercase; color: var(--amber, #E0A12A); font-size: 1.1rem; margin: 0.45rem 0; }\n.ds-footer p { font-family: var(--serif, Literata, \"Iowan Old Style\", Palatino, serif); font-weight: 600; font-size: 1.02rem; line-height: 1.45; margin: 0 0 0.55rem; }\n.ds-footer a { color: var(--amber, #E0A12A); text-decoration: none; font-weight: 600; }\n.ds-footer a:hover { text-decoration: underline; text-underline-offset: 0.18em; }\n.ds-footer a:focus-visible { outline: 2px solid var(--amber, #E0A12A); outline-offset: 3px; }\n.ds-map { height: 180px; background: #0E1412; display: flex; align-items: flex-end; padding: 0.8rem; color: var(--meter-ink, #D5E6DA); font-family: var(--stamp, \"Barlow Condensed\", \"Arial Narrow\", sans-serif); letter-spacing: 0.06em; text-transform: uppercase; font-size: 1.05rem; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Pump-House Rating Plate",
+    "overview": "simpleauto is a rating plate bolted to mill-finish aluminum. The page is the mill. A lighter plate sits on it, held by four screws, and the sentence is engraved in green-black ink. One amber bar is the action. A dark meter is cut into the plate and is the only place a reading appears. The plate is a field instrument: direct, technical, and specific about the asset.\n\nDensity follows the plate. One column, hairline grooves, stamped labels, and an unbroken tie between node, platform, and plan. Spanish is the language on the plate; English is the same plate, switched by the ES/EN stamp. Three self-hosted faces do all the work. Literata engraves sentences, Barlow Condensed stamps labels and actions, and Fragment Mono sits inside the meter.",
+    "keyCharacteristics": [
+      "Mill ground (#C5C7C0), raised plate (#E4E6DF), engraved ink (#1A2420)",
+      "One amber action (#E0A12A); oxide green (#1B5C40) for the wordmark, links, and sequence numerals",
+      "Dark meter (#121816), live key ink (#8FD9AE), Fragment Mono figures in meter ink (#D5E6DA)",
+      "Square plates, circular fasteners, 1px grooves",
+      "Spanish by default; unknown facts stay on a dashed placeholder"
+    ],
+    "rules": [
+      {
+        "name": "The One Amber Rule",
+        "body": "Amber (#E0A12A) fills the plate bar, the form submit, the nav diagnosis stamp, the current stage, and the meter’s synthetic flag. Hover is amber-hot (#EAB23D). Sentences stay in engraved ink.",
+        "section": "colors"
+      },
+      {
+        "name": "The Meter Window Rule",
+        "body": "The meter (#121816) is a window in the plate. Live ink (#8FD9AE) marks reading keys and the waterline. Figures are Fragment Mono in meter ink (#D5E6DA), tabular, and labeled as a synthetic demonstration.",
+        "section": "colors"
+      },
+      {
+        "name": "The Oxide Rule",
+        "body": "Oxide (#1B5C40) is “auto” on the mill page, the link color, and the rail numerals. Links darken to engraved ink on hover. Oxide is not a second button.",
+        "section": "colors"
+      },
+      {
+        "name": "The Three Voices Rule",
+        "body": "Literata carries sentences. Barlow Condensed stamps labels, navigation, and actions in uppercase. Fragment Mono is the meter reading and nothing else.",
+        "section": "typography"
+      },
+      {
+        "name": "The Loaded Weight Rule",
+        "body": "Ship weights only: Literata 600 and 700, Barlow Condensed 500 and 600, Fragment Mono 400.",
+        "section": "typography"
+      },
+      {
+        "name": "The Plate Column Rule",
+        "body": "Keep the work in the 1120px column. Section rhythm is 4.6rem above and a 1.6rem gutter. The first plate is one surface: sentence, action, meter.",
+        "section": "layout"
+      },
+      {
+        "name": "The Tie Rule",
+        "body": "Node, platform, and plan are one chain joined by a 2px ink line with circular terminals. Below 880px the line turns vertical and the three parts stack. They do not become three matched cards.",
+        "section": "layout"
+      },
+      {
+        "name": "The Milled Stack Rule",
+        "body": "Build depth as mill, then plate, then meter. Shadows are soft and ink-tinted. A plate is flat at the corners; the shadow only separates it from the mill.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Square Plate Rule",
+        "body": "Plates, actions, fields, and the meter stay square. A circle is a screw, a tie terminal, or the slider thumb.",
+        "section": "shapes"
+      },
+      {
+        "name": "The Unfinished Plate Rule",
+        "body": "A number a visitor could mistake for a result is either a published fact or a dashed placeholder. Meter figures stay inside the meter, in meter ink, under the amber synthetic flag.",
+        "section": "components"
+      }
+    ],
+    "dos": [
+      "**Do** set the page on mill aluminum (#C5C7C0) and raised surfaces on the plate (#E4E6DF).",
+      "**Do** engrave sentences in Literata at the loaded weights, in engraved ink (#1A2420), with prose near 66ch.",
+      "**Do** stamp navigation, labels, and actions in Barlow Condensed, uppercase.",
+      "**Do** keep amber (#E0A12A) on the action surfaces listed in the One Amber Rule, and move hover to amber-hot (#EAB23D).",
+      "**Do** recess readings in the meter (#121816): keys in live ink (#8FD9AE), figures in Fragment Mono and meter ink (#D5E6DA).",
+      "**Do** color “auto” with oxide (#1B5C40) on the mill and with live ink on the footer meter.",
+      "**Do** lead with Spanish. English is the same plate, switched by the language stamp.",
+      "**Do** focus with a 2px ink outline, and theme selection and the scrollbar from amber, ink, mill, and the hardware groove."
+    ],
+    "donts": [
+      "**Don't** set Fragment Mono, live ink, or meter ink outside the meter and the footer well.",
+      "**Don't** round a plate, a button, a field, or the meter.",
+      "**Don't** place a label above a heading. The heading is the engraved line; a serial belongs in the corner of a plate.",
+      "**Don't** publish an invented client, litre, kilowatt-hour, price, or testimonial. Use the dashed placeholder.",
+      "**Don't** use a hard offset shadow, a system display face, or a second action color beside amber.",
+      "**Don't** turn node, platform, and plan into three equal cards. The tie is one line."
+    ]
+  }
+}
