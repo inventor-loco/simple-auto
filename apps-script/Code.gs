@@ -30,7 +30,7 @@ var CONFIG = {
   SHEET_NAME:  'Leads',
   NOTIFY_TO:   'vmat.icaza@gmail.com',          // internal notification
   REPLY_FROM:  'simpleauto',                     // display name on the auto-reply
-  SITE_URL:    'https://simpleauto.tech/catalog.html'
+  SITE_URL:    'https://simpleauto.tech/'
 };
 
 function doPost(e) {
@@ -75,22 +75,20 @@ function _sendAutoReply(email, lang) {
     : 'simpleauto · we got your message';
 
   var body = (lang === 'es')
-    ? 'Gracias por escribirnos.\n\n' +
-      'Hemos recibido tu mensaje y te respondemos en un día laborable.\n\n' +
-      'El siguiente paso es una llamada gratuita de 30 minutos: miramos cómo ' +
-      'consigues clientes y cómo entregas tu servicio hoy, y te decimos qué ' +
-      'automatizaríamos y qué no.\n\n' +
-      'Mientras tanto, aquí está nuestro catálogo:\n' +
+    ? 'Gracias por escribir.\n\n' +
+      'Hemos recibido la solicitud de diagnóstico y respondemos en un día laborable.\n\n' +
+      'El siguiente paso es ver el activo — canal, red, sitio aislado o finca — ' +
+      'y decir qué se puede medir y qué no. Las condiciones del piloto no van ' +
+      'en este correo: se acuerdan en la conversación.\n\n' +
       CONFIG.SITE_URL + '\n\n' +
-      'El equipo de simpleauto'
-    : 'Thanks for writing to us.\n\n' +
-      'We got your message and will reply within one working day.\n\n' +
-      'The next step is a free 30-minute call: we look at how you win clients ' +
-      'and how you deliver today, and tell you what we would automate and what ' +
-      'we wouldn\'t.\n\n' +
-      'In the meantime, here is our catalog:\n' +
+      'simpleauto'
+    : 'Thanks for writing.\n\n' +
+      'We received the diagnosis request and will reply within one working day.\n\n' +
+      'The next step is to look at the asset — canal, network, off-grid site or ' +
+      'farm — and say what can be measured and what cannot. Pilot terms are not ' +
+      'in this email: they are agreed in the conversation.\n\n' +
       CONFIG.SITE_URL + '\n\n' +
-      'The simpleauto team';
+      'simpleauto';
 
   MailApp.sendEmail(email, subject, body, { name: CONFIG.REPLY_FROM });
 }

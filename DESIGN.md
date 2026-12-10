@@ -233,7 +233,7 @@ Selection is amber with engraved ink. The scrollbar is a 12px hardware groove (#
 
 ### Named Rules
 
-**The One Amber Rule.** Amber (#E0A12A) fills the plate bar, the form submit, the nav diagnosis stamp, the current stage, and the meter’s synthetic flag. Hover is amber-hot (#EAB23D). Sentences stay in engraved ink.
+**The One Amber Rule.** Amber (#E0A12A) fills the plate bar, the form submit, the current stage, and the meter’s synthetic flag. The nav diagnosis link is an ink underline, not a second amber action. Hover on amber surfaces is amber-hot (#EAB23D). Sentences stay in engraved ink.
 
 **The Meter Window Rule.** The meter (#121816) is a window in the plate. Live ink (#8FD9AE) marks reading keys and the waterline. Figures are Fragment Mono in meter ink (#D5E6DA), tabular, and labeled as a synthetic demonstration.
 
@@ -249,7 +249,7 @@ Selection is amber with engraved ink. The scrollbar is a 12px hardware groove (#
 
 ### Hierarchy
 
-- **Display** (700, clamp(2.45rem, 4.6vw, 4.15rem), line-height 1.05, tracking -0.03em): The plate sentence. Max about 16ch. The named client under it is Literata 700 at clamp(1.25rem, 2vw, 1.55rem).
+- **Display** (700, clamp(1.85rem, 4.4vw, 3.55rem), line-height 1.05, tracking -0.03em): The plate sentence, set across the plate width (about two lines on a desktop plate). The named client under it is Literata 700 at clamp(1.25rem, 2vw, 1.55rem).
 - **Page** (700, clamp(2.5rem, 5.4vw, 4.4rem), line-height 1.05, tracking -0.03em): Interior page titles, same engraving, slightly larger, max about 16ch.
 - **Headline** (700, clamp(2rem, 4vw, 3.15rem), line-height 1.05, tracking -0.03em): Section titles. Max about 18ch. Headings use balanced wrapping.
 - **Title** (600, clamp(1.8rem, 3vw, 2.4rem), line-height 0.95, tracking 0.04em, uppercase): Barlow stamps for node, platform, service, and sector names.
@@ -284,15 +284,12 @@ At 880px the meter stacks, ties turn into a vertical 2px line, and the reach pai
 
 ## Elevation & Depth
 
-Depth is a milled stack, not a floating-card system. The mill is the ground. The plate is lighter and lifts off it with a soft shadow. The meter is darker and recessed with an inset shadow. Screws are small domes. Nothing uses a hard offset shadow.
+Depth is a milled stack, not a floating-card system. The mill is a tiled grain (`img/mill-grain.png`). The plate is a lighter grain (`img/plate-grain.png`) with a 1px border and no drop shadow. The meter is darker and recessed with an inset shadow. Screws are raster fasteners (`img/screw.png`). Nothing uses a hard offset shadow.
 
 ### Shadow Vocabulary
 
-- **Plate lift** (`box-shadow: 0 16px 36px rgba(26, 36, 32, 0.18)`): The nameplate, ink-tinted and soft.
-- **Card lift** (`box-shadow: 0 14px 30px rgba(26, 36, 32, 0.16)`): The form plate, slightly quieter.
 - **Meter recess** (`box-shadow: inset 0 0 0 1px rgba(213, 230, 218, 0.18), inset 0 10px 24px rgba(0, 0, 0, 0.35)`): The instrument window. The hairline is meter ink at low opacity.
-- **Screw dome** (`box-shadow: 0 1px 1px rgba(255, 255, 255, 0.45), inset 0 -1px 1px rgba(0, 0, 0, 0.45)`): The 16px fastener.
-- **Thumb** (`box-shadow: 0 1px 2px rgba(0, 0, 0, 0.4)`): The amber slider knob on the meter track.
+- **Shuttle** (`box-shadow: inset 0 -3px 0 #E0A12A`): The rectangular level block in the meter slot. It is not a round thumb.
 
 ### Named Rules
 
@@ -319,7 +316,7 @@ The action is a stamp, not a pill. Square, Barlow Condensed 600, uppercase, trac
 - **Shape:** Square (0 radius).
 - **Plate bar:** Full width of the nameplate, padding 0.95rem 1.6rem 0.85rem, size clamp(1.35rem, 2.4vw, 1.85rem). A 22px stroked arrow sits at the end, 2px engraved ink, no fill. Hover is amber-hot. Focus is a 2px ink outline inset 4px. Active translates 1px down.
 - **Form submit:** The same stamp at 1.35rem, padding 0.85rem 1rem 0.75rem, full width of the form. Disabled drops to opacity 0.55 and loses the press shift.
-- **Nav diagnosis:** A small amber stamp, padding 0.28rem 0.7rem 0.18rem, nav type at weight 500. Hover is amber-hot.
+- **Nav diagnosis:** Same stamp type as the other links, with a 2px ink underline. It is not filled with amber.
 
 ### Cards / Containers
 
@@ -337,7 +334,7 @@ The action is a stamp, not a pill. Square, Barlow Condensed 600, uppercase, trac
 - **Focus:** 2px engraved-ink outline, offset 2px. The range uses a 2px amber outline, offset 6px.
 - **Error:** Error text is fault red (#8C2F1B) at 1.02rem. The invalid field stroke switches to fault red.
 - **Disabled:** The submit at rest-disabled is opacity 0.55.
-- **Slider:** A 2px track (#3C4642) and a 22px amber thumb with a meter ring. One control drives the demonstration level and the flow figure together.
+- **Slider:** A 10px slot (`#0E1412`) and a 34×14px metal shuttle with an amber inset. One control drives the demonstration level, the flow figure, and the linkage arm on the node.
 
 ### Navigation
 

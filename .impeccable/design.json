@@ -331,14 +331,9 @@
     },
     "shadows": [
       {
-        "name": "plate-lift",
-        "value": "0 16px 36px rgba(26, 36, 32, 0.18)",
-        "purpose": "The nameplate lifting off the mill."
-      },
-      {
-        "name": "card-lift",
-        "value": "0 14px 30px rgba(26, 36, 32, 0.16)",
-        "purpose": "The form plate, slightly quieter than the nameplate."
+        "name": "plate-edge",
+        "value": "1px solid #9AA097",
+        "purpose": "The nameplate sits on the mill grain with a hairline edge and no drop shadow."
       },
       {
         "name": "meter-recess",
