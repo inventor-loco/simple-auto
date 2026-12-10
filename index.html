@@ -65,6 +65,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png" />
   <link rel="preload" href="fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="sa-shared.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.css" />
   <script>
     window.SA_LEAD_ENDPOINT = 'https://script.google.com/macros/s/AKfycbz_M9z-28pFauBVz43rA_w0xviHI95TKggHR16plL7xVQbp-7Z8BegrCaNcx_s6g7r5qw/exec';
     window.SA = {
@@ -102,63 +103,92 @@
       max-width: 28em;
     }
     .dash {
-      background: var(--surface);
-      border: 1px solid var(--border);
+      background: #0c1526;
+      color: #e8eef8;
       border-radius: 16px;
-      padding: 1rem 1rem 1.15rem;
+      padding: 0.85rem;
       margin-bottom: 2.2rem;
+      box-shadow: 0 16px 40px rgba(15, 23, 42, 0.18);
     }
-    .demo {
-      font-family: var(--mono);
-      font-size: 0.95rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--accent);
-      text-align: center;
-      margin-bottom: 0.9rem;
+    .ops-bar {
+      display: flex;
+      justify-content: space-between;
+      gap: 0.8rem;
+      align-items: baseline;
+      margin: 0.15rem 0.35rem 0.7rem;
+      font-size: 0.92rem;
     }
-    .gauges {
+    .demo { color: #fbbf24; letter-spacing: 0.06em; text-transform: uppercase; font-weight: 700; }
+    .ops-clock { color: #93c5fd; font-variant-numeric: tabular-nums; }
+    .ops-grid {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: 1.45fr 0.8fr;
       gap: 0.7rem;
-      margin-bottom: 0.8rem;
     }
+    .map-wrap, .side, .cam, .chart-box, .actions {
+      background: #111c33;
+      border: 1px solid #243656;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+    #ops-map { height: 420px; background: #123; }
+    .map-note {
+      padding: 0.35rem 0.6rem 0.45rem;
+      color: #94a3b8;
+      font-size: 0.78rem;
+      line-height: 1.35;
+    }
+    .side { padding: 0.7rem; display: flex; flex-direction: column; gap: 0.45rem; }
+    .side h2 { font-size: 0.95rem; font-weight: 700; color: #cbd5e1; }
     .gauge {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.75rem 0.8rem 0.7rem;
-      background: var(--bg);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.45rem 0.6rem;
+      border-radius: 8px;
+      background: #0c1526;
+      border-left: 4px solid #22c55e;
     }
-    .gauge-k {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 0.25rem;
-    }
-    .gauge-v {
-      font-variant-numeric: tabular-nums;
-      font-weight: 700;
-      font-size: 1.45rem;
-      letter-spacing: -0.03em;
-      line-height: 1.1;
-    }
-    .panels {
+    .gauge.watch { border-left-color: #f59e0b; }
+    .gauge.alarm { border-left-color: #ef4444; }
+    .gauge-k { color: #94a3b8; font-size: 0.86rem; }
+    .gauge-v { font-variant-numeric: tabular-nums; font-weight: 700; font-size: 1.15rem; }
+    .ops-lower {
       display: grid;
-      grid-template-columns: 1.4fr 0.8fr;
+      grid-template-columns: 1.1fr 0.9fr;
       gap: 0.7rem;
+      margin-top: 0.7rem;
     }
-    .panel {
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 0.7rem 0.75rem 0.55rem;
-      background: var(--bg);
-      margin: 0;
+    .cam, .chart-box { position: relative; }
+    .cam canvas, .chart-box canvas { display: block; width: 100%; height: 210px; }
+    .cam-hud {
+      position: absolute; left: 0.55rem; top: 0.45rem; right: 0.55rem;
+      display: flex; justify-content: space-between; color: #fff;
+      font-size: 0.78rem; text-shadow: 0 1px 2px #000;
+      pointer-events: none;
     }
-    .panel figcaption {
-      font-size: 0.92rem;
-      color: var(--muted);
-      margin-bottom: 0.35rem;
+    .rec { color: #fecaca; }
+    .rec i {
+      display: inline-block; width: 8px; height: 8px; border-radius: 50%;
+      background: #ef4444; margin-right: 0.3rem;
     }
-    .panel svg { width: 100%; height: auto; display: block; }
+    .chart-cap { position: absolute; left: 0.55rem; top: 0.4rem; color: #bae6fd; font-size: 0.78rem; }
+    .actions { padding: 0.7rem; }
+    .actions h2 { font-size: 0.95rem; margin-bottom: 0.45rem; }
+    .btns { display: flex; flex-wrap: wrap; gap: 0.4rem; margin-top: 0.35rem; }
+    .btns button {
+      border: 0; border-radius: 8px; padding: 0.45rem 0.7rem; cursor: pointer;
+      font-weight: 700; font-size: 0.88rem; color: #0c1526;
+    }
+    .btns button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+    .btn-ack { background: #fbbf24; }
+    .btn-go { background: #38bdf8; }
+    .btn-gate { background: #4ade80; }
+    .log { list-style: none; max-height: 88px; overflow: auto; font-size: 0.82rem; color: #cbd5e1; margin-top: 0.35rem; }
+    .log li { padding: 0.22rem 0; border-top: 1px solid #243656; }
+    .node-dot { width: 14px; height: 14px; border-radius: 50%; border: 2px solid #fff; box-shadow: 0 0 0 2px rgba(0,0,0,.35); }
+    .leaflet-control-attribution { font-size: 10px !important; background: rgba(255,255,255,.85) !important; }
     .sa-contact { padding-top: 0.4rem; }
     .divider {
       display: flex; align-items: center; gap: 1rem;
@@ -169,8 +199,10 @@
     .divider::before, .divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
     .booking-frame { width: 100%; height: 720px; border: 1px solid var(--border); border-radius: 16px; background: var(--surface); }
     @media (max-width: 800px) {
-      .gauges { grid-template-columns: 1fr 1fr; }
-      .panels { grid-template-columns: 1fr; }
+      .ops-grid, .ops-lower { grid-template-columns: 1fr; }
+      #ops-map { height: 300px; }
+      .cam canvas, .chart-box canvas { height: 180px; }
+      .ops-bar { flex-direction: column; }
     }
     @media (max-width: 520px) { .booking-frame { height: 620px; } }
   </style>
@@ -190,63 +222,47 @@
   </h1>
 
   <section class="dash" aria-labelledby="demo-label">
-    <p class="demo" id="demo-label">
-      <span data-lang="es">Datos de demostración · simulados · no son mediciones reales</span>
-      <span data-lang="en">Demo data · simulated · not real measurements</span>
-    </p>
-    <div class="gauges">
-      <div class="gauge">
-        <div class="gauge-k"><span data-lang="es">Nivel</span><span data-lang="en">Level</span></div>
-        <div class="gauge-v">1,18 m</div>
+    <div class="ops-bar">
+      <p class="demo" id="demo-label">
+        <span data-lang="es">Operación de demostración · datos simulados · no son mediciones reales</span>
+        <span data-lang="en">Demonstration operation · simulated data · not real measurements</span>
+      </p>
+      <div class="ops-clock" id="ops-clock">--:--:--</div>
+    </div>
+    <div class="ops-grid">
+      <div class="map-wrap">
+        <div id="ops-map" role="img" aria-label="Satellite map of a simulated operation in northern Gran Canaria"></div>
+        <p class="map-note">Imagery © Esri, Maxar, Earthstar Geographics. <span data-lang="es">Los nodos están dibujados para la demostración. No es una instalación real.</span><span data-lang="en">Nodes are drawn for the demonstration. This is not a real installation.</span></p>
       </div>
-      <div class="gauge">
-        <div class="gauge-k"><span data-lang="es">Caudal</span><span data-lang="en">Flow</span></div>
-        <div class="gauge-v">0,08 m³/s</div>
-      </div>
-      <div class="gauge">
-        <div class="gauge-k"><span data-lang="es">Solar</span><span data-lang="en">Solar</span></div>
-        <div class="gauge-v">13,8 V</div>
-      </div>
-      <div class="gauge">
-        <div class="gauge-k"><span data-lang="es">Señal</span><span data-lang="en">Signal</span></div>
-        <div class="gauge-v">−71 dBm</div>
+      <div class="side">
+        <h2><span data-lang="es">Variables críticas</span><span data-lang="en">Critical variables</span></h2>
+        <div class="gauge" id="g-level"><div><div class="gauge-k"><span data-lang="es">Nivel del canal</span><span data-lang="en">Canal level</span></div><div class="gauge-v" id="v-level">1,32 m</div></div></div>
+        <div class="gauge" id="g-flow"><div><div class="gauge-k"><span data-lang="es">Caudal</span><span data-lang="en">Flow</span></div><div class="gauge-v" id="v-flow">0,08 m³/s</div></div></div>
+        <div class="gauge" id="g-solar"><div><div class="gauge-k"><span data-lang="es">Solar</span><span data-lang="en">Solar</span></div><div class="gauge-v" id="v-solar">13,8 V</div></div></div>
+        <div class="gauge" id="g-signal"><div><div class="gauge-k"><span data-lang="es">Señal</span><span data-lang="en">Signal</span></div><div class="gauge-v" id="v-signal">−71 dBm</div></div></div>
+        <div class="gauge" id="g-move"><div><div class="gauge-k"><span data-lang="es">Unidades móviles</span><span data-lang="en">Mobile units</span></div><div class="gauge-v" id="v-move">2</div></div></div>
+        <div class="btns">
+          <button type="button" class="btn-ack" id="act-ack"><span data-lang="es">Reconocer aviso</span><span data-lang="en">Acknowledge alert</span></button>
+          <button type="button" class="btn-go" id="act-go"><span data-lang="es">Enviar inspección</span><span data-lang="en">Send inspection</span></button>
+          <button type="button" class="btn-gate" id="act-gate"><span data-lang="es">Abrir compuerta</span><span data-lang="en">Open gate</span></button>
+        </div>
+        <ul class="log" id="ops-log"></ul>
       </div>
     </div>
-    <div class="panels">
-      <figure class="panel">
-        <figcaption>
-          <span data-lang="es">Nivel · últimas 24 h · simulado</span>
-          <span data-lang="en">Level · last 24 h · simulated</span>
-        </figcaption>
-        <svg viewBox="0 0 600 168" role="img">
-          <title>Serie simulada de nivel, 1,00 m a 1,38 m</title>
-          <line x1="20" y1="16" x2="20" y2="152" stroke="#CBD5E1" stroke-width="1"/>
-          <line x1="20" y1="152" x2="580" y2="152" stroke="#CBD5E1" stroke-width="1"/>
-          <text x="24" y="28" fill="#64748B" font-size="11" font-family="Inter, sans-serif">1,38 m</text>
-          <text x="24" y="146" fill="#64748B" font-size="11" font-family="Inter, sans-serif">1,00 m</text>
-          <text x="20" y="166" fill="#64748B" font-size="11" font-family="Inter, sans-serif">0 h</text>
-          <text x="548" y="166" fill="#64748B" font-size="11" font-family="Inter, sans-serif">24 h</text>
-          <polygon fill="rgba(30,64,175,0.12)" points="20,82.7 44.3,69.3 68.7,56 93,42.7 117.4,34.7 141.7,32 166.1,29.3 190.4,34.7 214.8,40 239.1,50.7 263.5,64 287.8,77.3 312.2,90.7 336.5,104 360.9,114.7 385.2,122.7 409.6,128 433.9,130.7 458.3,128 482.6,122.7 507,114.7 531.3,106.7 555.7,96 580,82.7 580,152 20,152"/>
-          <polyline fill="none" stroke="#1E40AF" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" points="20,82.7 44.3,69.3 68.7,56 93,42.7 117.4,34.7 141.7,32 166.1,29.3 190.4,34.7 214.8,40 239.1,50.7 263.5,64 287.8,77.3 312.2,90.7 336.5,104 360.9,114.7 385.2,122.7 409.6,128 433.9,130.7 458.3,128 482.6,122.7 507,114.7 531.3,106.7 555.7,96 580,82.7"/>
-        </svg>
-      </figure>
-      <figure class="panel">
-        <figcaption>
-          <span data-lang="es">Nodos · mapa simulado</span>
-          <span data-lang="en">Nodes · simulated map</span>
-        </figcaption>
-        <svg viewBox="0 0 320 200" role="img">
-          <title>Tres nodos de demostración sobre un plano sin geografía real</title>
-          <rect x="8" y="8" width="304" height="184" rx="8" fill="#E8EEF6"/>
-          <path d="M20 40 H300 M20 90 H300 M20 140 H300 M70 16 V184 M160 16 V184 M250 16 V184" stroke="#CBD5E1" stroke-width="1"/>
-          <circle cx="92" cy="68" r="7" fill="#1E40AF"/>
-          <circle cx="188" cy="112" r="7" fill="#1E40AF"/>
-          <circle cx="246" cy="54" r="7" fill="#1E40AF"/>
-          <text x="104" y="72" fill="#0F172A" font-size="13" font-family="Inter, sans-serif">A</text>
-          <text x="200" y="116" fill="#0F172A" font-size="13" font-family="Inter, sans-serif">B</text>
-          <text x="258" y="58" fill="#0F172A" font-size="13" font-family="Inter, sans-serif">C</text>
-        </svg>
-      </figure>
+    <div class="ops-lower">
+      <div class="cam">
+        <canvas id="ops-cam" width="640" height="360" aria-label="Simulated webcam"></canvas>
+        <div class="cam-hud">
+          <span class="rec"><i></i>REC · CAM-CANAL</span>
+          <span id="cam-time">--:--:--</span>
+        </div>
+      </div>
+      <div>
+        <div class="chart-box">
+          <canvas id="ops-chart" width="640" height="360"></canvas>
+          <div class="chart-cap"><span data-lang="es">Nivel · serie simulada</span><span data-lang="en">Level · simulated series</span></div>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -281,6 +297,225 @@
     }
     SA.track('booking_view');
   })();
+</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.js"></script>
+<script>
+(function () {
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var level = 1.32, flow = 0.08, solar = 13.8, signal = -71;
+  var gateOpen = false, acked = false, inspect = false;
+  var series = [];
+  var logs = [];
+  var camT = 0;
+  var travel = 0;
+
+  function lang() { return document.documentElement.lang === 'en' ? 'en' : 'es'; }
+  function num(n, d) {
+    return n.toLocaleString(lang() === 'en' ? 'en' : 'es', { minimumFractionDigits: d, maximumFractionDigits: d });
+  }
+  function statusOf() {
+    if (level >= 1.55 && !acked) return 'alarm';
+    if (level >= 1.42 && !acked) return 'watch';
+    return 'ok';
+  }
+  function log(es, en) {
+    logs.unshift({ es: es, en: en });
+    if (logs.length > 6) logs.pop();
+    paintLog();
+  }
+  function paintLog() {
+    var ul = document.getElementById('ops-log');
+    var l = lang();
+    ul.innerHTML = logs.map(function (row) {
+      return '<li>' + row[l] + '</li>';
+    }).join('');
+  }
+  function paintVars() {
+    var st = statusOf();
+    document.getElementById('v-level').textContent = num(level, 2) + ' m';
+    document.getElementById('v-flow').textContent = num(flow, 2) + ' m³/s';
+    document.getElementById('v-solar').textContent = num(solar, 1) + ' V';
+    document.getElementById('v-signal').textContent = '−' + num(Math.abs(signal), 0) + ' dBm';
+    document.getElementById('v-move').textContent = inspect ? (lang() === 'en' ? 'en route' : 'en ruta') : '2';
+    ['g-level', 'g-flow'].forEach(function (id) {
+      var el = document.getElementById(id);
+      el.classList.remove('ok', 'watch', 'alarm');
+      el.classList.add(st);
+    });
+    var now = new Date();
+    var clock = now.toLocaleTimeString(lang() === 'en' ? 'en-GB' : 'es-ES', { hour12: false });
+    document.getElementById('ops-clock').textContent = clock;
+    document.getElementById('cam-time').textContent = clock;
+  }
+  function step() {
+    level += (gateOpen ? -0.018 : 0.01) + (Math.random() - 0.5) * 0.008;
+    if (level < 0.85) { level = 0.85; gateOpen = false; }
+    if (level > 1.85) level = 1.85;
+    if (level < 1.4) acked = false;
+    flow = 0.05 + (gateOpen ? 0.07 : 0) + Math.max(0, level - 1.15) * 0.05;
+    solar = 13.5 + Math.sin(Date.now() / 4000) * 0.4;
+    signal = -74 + Math.sin(Date.now() / 2500) * 6;
+    series.push(level);
+    if (series.length > 48) series.shift();
+    paintVars();
+    paintChart();
+  }
+
+  var canal = [28.1005, -15.568];
+  var balsa = [28.078, -15.542];
+  var solarLL = [28.091, -15.518];
+  var loopA = [[28.112, -15.602], [28.108, -15.56], [28.095, -15.525], [28.072, -15.55], [28.08, -15.595], [28.112, -15.602]];
+  var loopB = [[28.07, -15.51], [28.086, -15.5], [28.098, -15.53], [28.082, -15.555], [28.07, -15.51]];
+  var map, m1, m2, canalMarker;
+
+  function along(path, t) {
+    var seg = Math.floor(t) % (path.length - 1);
+    var f = t - Math.floor(t);
+    var a = path[seg], b = path[seg + 1];
+    return [a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f];
+  }
+  function icon(color) {
+    return L.divIcon({
+      className: '',
+      html: '<div class="node-dot" style="background:' + color + '"></div>',
+      iconSize: [14, 14],
+      iconAnchor: [7, 7]
+    });
+  }
+  function bootMap() {
+    if (!window.L) {
+      document.getElementById('ops-map').textContent = 'Map unavailable';
+      return;
+    }
+    map = L.map('ops-map', { scrollWheelZoom: false, attributionControl: true }).setView([28.092, -15.55], 13);
+    L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
+      attribution: 'Imagery © Esri, Maxar, Earthstar Geographics',
+      maxZoom: 18
+    }).addTo(map);
+    canalMarker = L.marker(canal, { icon: icon('#ef4444') }).addTo(map).bindTooltip('Canal');
+    L.marker(balsa, { icon: icon('#38bdf8') }).addTo(map).bindTooltip('Balsa');
+    L.marker(solarLL, { icon: icon('#facc15') }).addTo(map).bindTooltip('Solar');
+    m1 = L.marker(loopA[0], { icon: icon('#4ade80') }).addTo(map).bindTooltip('Móvil 1');
+    m2 = L.marker(loopB[0], { icon: icon('#c084fc') }).addTo(map).bindTooltip('Móvil 2');
+    setTimeout(function () { map.invalidateSize(); }, 200);
+  }
+  function moveUnits() {
+    if (!m1) return;
+    travel += inspect ? 0.015 : 0.006;
+    var p2 = along(loopB, travel * 0.8);
+    m2.setLatLng(p2);
+    if (inspect) {
+      var cur = m1.getLatLng();
+      var lat = cur.lat + (canal[0] - cur.lat) * 0.04;
+      var lng = cur.lng + (canal[1] - cur.lng) * 0.04;
+      m1.setLatLng([lat, lng]);
+      if (Math.abs(lat - canal[0]) < 0.0015 && Math.abs(lng - canal[1]) < 0.0015) {
+        inspect = false;
+        log('La unidad móvil llegó al canal (simulado).', 'The mobile unit reached the canal (simulated).');
+      }
+    } else {
+      m1.setLatLng(along(loopA, travel));
+    }
+    if (canalMarker) canalMarker.setIcon(icon(statusOf() === 'ok' ? '#22d3ee' : '#ef4444'));
+  }
+
+  function paintChart() {
+    var c = document.getElementById('ops-chart');
+    var g = c.getContext('2d');
+    var w = c.width, h = c.height;
+    g.clearRect(0, 0, w, h);
+    g.fillStyle = '#0c1526';
+    g.fillRect(0, 0, w, h);
+    if (series.length < 2) return;
+    var min = 0.8, max = 1.9;
+    function x(i) { return 16 + (i / (series.length - 1)) * (w - 28); }
+    function y(v) { return 28 + (max - v) / (max - min) * (h - 48); }
+    g.beginPath();
+    series.forEach(function (v, i) { i ? g.lineTo(x(i), y(v)) : g.moveTo(x(i), y(v)); });
+    g.strokeStyle = statusOf() === 'alarm' ? '#f87171' : '#38bdf8';
+    g.lineWidth = 3;
+    g.stroke();
+    g.lineTo(x(series.length - 1), h - 16);
+    g.lineTo(x(0), h - 16);
+    g.closePath();
+    g.fillStyle = 'rgba(56,189,248,0.18)';
+    g.fill();
+  }
+  function paintCam(ts) {
+    var c = document.getElementById('ops-cam');
+    var g = c.getContext('2d');
+    var w = c.width, h = c.height;
+    var sky = g.createLinearGradient(0, 0, 0, h * 0.5);
+    sky.addColorStop(0, '#38bdf8');
+    sky.addColorStop(1, '#fde68a');
+    g.fillStyle = sky;
+    g.fillRect(0, 0, w, h * 0.48);
+    g.fillStyle = '#3f6212';
+    g.beginPath();
+    g.moveTo(0, h * 0.46);
+    g.quadraticCurveTo(w * 0.28, h * 0.28, w * 0.55, h * 0.42);
+    g.quadraticCurveTo(w * 0.82, h * 0.54, w, h * 0.36);
+    g.lineTo(w, h * 0.58);
+    g.lineTo(0, h * 0.58);
+    g.fill();
+    g.fillStyle = '#0f766e';
+    g.fillRect(0, h * 0.56, w, h * 0.44);
+    var shift = reduce ? 0 : ts / 380;
+    g.strokeStyle = 'rgba(255,255,255,0.45)';
+    g.lineWidth = 2;
+    for (var i = 0; i < 7; i++) {
+      g.beginPath();
+      var base = h * 0.64 + i * 16;
+      for (var x = 0; x <= w; x += 10) {
+        var yy = base + Math.sin(x / 36 + shift + i) * 5;
+        if (x === 0) g.moveTo(x, yy); else g.lineTo(x, yy);
+      }
+      g.stroke();
+    }
+    g.fillStyle = 'rgba(0,0,0,0.28)';
+    g.fillRect(0, h - 28, w, 28);
+    g.fillStyle = '#fff';
+    g.font = '14px Inter, sans-serif';
+    g.fillText(lang() === 'en' ? 'SIMULATED CAMERA' : 'CÁMARA SIMULADA', 12, h - 10);
+  }
+  function frame(ts) {
+    camT = ts || 0;
+    paintCam(camT);
+    if (!reduce) moveUnits();
+    if (!reduce) requestAnimationFrame(frame);
+  }
+
+  document.getElementById('act-ack').addEventListener('click', function () {
+    acked = true;
+    paintVars();
+    log('Aviso de nivel reconocido. Sigue siendo una simulación.', 'Level alert acknowledged. Still a simulation.');
+  });
+  document.getElementById('act-go').addEventListener('click', function () {
+    inspect = true;
+    log('Inspección enviada hacia el nodo del canal (simulado).', 'Inspection sent toward the canal node (simulated).');
+  });
+  document.getElementById('act-gate').addEventListener('click', function () {
+    gateOpen = !gateOpen;
+    log(gateOpen ? 'Compuerta abierta en la simulación. El nivel baja.' : 'Compuerta cerrada en la simulación.',
+        gateOpen ? 'Gate opened in the simulation. The level falls.' : 'Gate closed in the simulation.');
+  });
+  document.querySelectorAll('.lang-btn').forEach(function (b) {
+    b.addEventListener('click', function () { setTimeout(function () { paintVars(); paintLog(); }, 0); });
+  });
+
+  bootMap();
+  for (var i = 0; i < 32; i++) series.push(1.22 + Math.sin(i / 6) * 0.06);
+  level = series[series.length - 1];
+  step();
+  log('Operación de demostración en marcha. Nada de esto es una medición real.', 'Demonstration operation running. None of this is a real measurement.');
+  if (reduce) {
+    paintCam(0);
+    paintChart();
+  } else {
+    setInterval(step, 900);
+    requestAnimationFrame(frame);
+  }
+})();
 </script>
 </body>
 </html>
