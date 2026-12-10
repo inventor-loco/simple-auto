@@ -1,1 +1,0 @@
-mill-grain.png, plate-grain.png, screw.png, and groove.png are procedural rasters drawn for this page (Pillow, fixed seed). They are not photographs of an installation, a client site, or a generated product render.
